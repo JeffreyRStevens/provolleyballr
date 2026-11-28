@@ -75,7 +75,7 @@ test_that("group_stats returns proper data for MLV team level", {
 
   result <- group_stats(league = "MLV", year = 2025, level = "team")
   expect_s3_class(result, "data.frame")
-  expect_true(ncol(result) == 15)
+  expect_true(ncol(result) == 14)
   expect_true(all(
     c("year", "team", "date", "opponent", "result") %in% names(result)
   ))

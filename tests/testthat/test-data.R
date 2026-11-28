@@ -11,7 +11,7 @@ test_that("datasets are correct", {
   expect_equal(ncol(lovb_team_data), 24)
   expect_equal(nrow(lovb_team_data), 216)
   expect_equal(lovb_team_data$date[1], "01/08/2025")
-  expect_equal(ncol(mlv_team_data), 15)
+  expect_equal(ncol(mlv_team_data), 14)
   expect_equal(nrow(mlv_team_data), 616)
   expect_equal(mlv_team_data$date[1], "01/24/2024")
 

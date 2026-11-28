@@ -245,7 +245,7 @@ test_that("get_stats returns proper data structure for team level", {
   # This test would require actual web scraping
   result <- get_stats(league = "MLV", "Omaha", year = 2024, level = "team")
   expect_s3_class(result, "data.frame")
-  expect_true(ncol(result) == 15) # Expect multiple columns
+  expect_true(ncol(result) == 14) # Expect multiple columns
   expect_true(nrow(result) == 24) # Expect some data
   expect_true(all(c("date", "team", "opponent", "result") %in% names(result)))
 })

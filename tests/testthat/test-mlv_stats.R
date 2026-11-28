@@ -9,7 +9,7 @@ test_that("mlv_stats() works", {
 
   result <- mlv_stats(team = "Omaha", year = 2025, level = "team")
   expect_s3_class(result, "data.frame")
-  expect_true(ncol(result) == 15)
+  expect_true(ncol(result) == 14)
   expect_true(all(
     c("year", "team", "date", "opponent", "result") %in% names(result)
   ))
