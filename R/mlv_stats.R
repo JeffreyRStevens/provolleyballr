@@ -2,7 +2,7 @@
 #'
 #' This function scrapes team match-by-match and player season statistics for
 #' Major League Volleyball (MLV) teams from the official website
-#' <https://provolleyball.com>.
+#' <https://mlvb.com>.
 #'
 #' @inheritParams get_stats
 #'

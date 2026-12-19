@@ -33,7 +33,7 @@ year, team, number, player, sets_played, matches_played, points, points_per_set,
 \description{
 This function scrapes team match-by-match and player season statistics for
 Major League Volleyball (MLV) teams from the official website
-\url{https://provolleyball.com}.
+\url{https://mlvb.com}.
 }
 \note{
 This function requires:

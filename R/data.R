@@ -172,7 +172,7 @@
 #' @examples
 #' mlv_teams
 #'
-#' @source \url{https://provolleyball.com}
+#' @source \url{https://mlvb.com}
 "mlv_teams"
 
 #' Major League Volleyball Team Match Statistics
@@ -203,7 +203,7 @@
 #' @examples
 #' head(mlv_team_data)
 #'
-#' @source \url{https://provolleyball.com}
+#' @source \url{https://mlvb.com}
 "mlv_team_data"
 
 #' Major League Volleyball Individual Player Statistics
@@ -243,5 +243,5 @@
 #' @examples
 #' head(mlv_player_data)
 #'
-#' @source \url{https://provolleyball.com}
+#' @source \url{https://mlvb.com}
 "mlv_player_data"

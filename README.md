@@ -21,8 +21,8 @@ The
 R package provides tools for scraping match statistics and player data
 from [Athletes Unlimited](https://auprosports.com/volleyball/), [League
 One Volleyball (LOVB)](https://lovb.com) and [Major League Volleyball
-(MLV)](https://provolleyball.com) (formerly the Pro Volleyball
-Federation) websites.
+(MLV)](https://mlvb.com) (formerly the Pro Volleyball Federation)
+websites.
 
 ## Installation
 
@@ -312,7 +312,7 @@ These datasets are also directly available for download as CSV files:
 
 Full definitions available at [LOVB League
 Statistics](https://www.lovb.com/2025/league-statistics) and [MLV
-Statistics Guide](https://provolleyball.com/statistics-guide).
+Statistics Guide](https://mlvb.com/statistics-guide).
 
 ### Athletes Unlimited (AU) data
 
