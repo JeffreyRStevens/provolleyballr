@@ -9,3 +9,7 @@
 ^pkgdown$
 ^\.vscode$
 ^[.]?air[.]toml$
+^cran-comments\.md$
+^LICENSE\.md$
+^codemeta.json$
+^CRAN-SUBMISSION$
