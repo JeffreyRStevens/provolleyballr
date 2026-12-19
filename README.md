@@ -21,8 +21,8 @@ The
 R package provides tools for scraping match statistics and player data
 from [Athletes Unlimited](https://auprosports.com/volleyball/), [League
 One Volleyball (LOVB)](https://lovb.com) and [Major League Volleyball
-(MLV)](https://provolleyball.com) (formerly the Pro Volleyball
-Federation) websites.
+(MLV)](https://mlvb.com) (formerly the Pro Volleyball Federation)
+websites.
 
 ## Installation
 
@@ -59,25 +59,33 @@ The package includes information about all LOVB and MLV teams:
 ``` r
 # View available teams
 lovb_teams
-#>        name      slug first_year
-#> 1   Atlanta   atlanta       2025
-#> 2    Austin    austin       2025
-#> 3   Houston   houston       2025
-#> 4   Madison   madison       2025
-#> 5  Nebraska  nebraska       2025
-#> 6     Omaha     omaha       2025
-#> 7 Salt Lake salt-lake       2025
+#>         name                      slug first_year
+#> 1    Atlanta   lovb-atlanta-volleyball       2025
+#> 2     Austin    lovb-austin-volleyball       2025
+#> 3    Houston   lovb-houston-volleyball       2025
+#> 4   LA Orbit                  la-orbit       2027
+#> 5    Madison   lovb-madison-volleyball       2025
+#> 6      Miami     lovb-miami-volleyball       2027
+#> 7  Minnesota lovb-minnesota-volleyball       2027
+#> 8   Nebraska  lovb-nebraska-volleyball       2025
+#> 9      Omaha  lovb-nebraska-volleyball       2025
+#> 10 SF Signal        sanfranciscosignal       2027
+#> 11 Salt Lake lovb-salt-lake-volleyball       2025
 mlv_teams
-#>           city     mascot              name              slug first_year
-#> 1      Atlanta       Vibe      Atlanta Vibe      atlanta-vibe       2024
-#> 2     Columbus       Fury     Columbus Fury     columbus-fury       2024
-#> 3       Dallas      Pulse      Dallas Pulse      dallas-pulse       2026
-#> 4 Grand Rapids       Rise Grand Rapids Rise grand-rapids-rise       2024
-#> 5         Indy     Ignite       Indy Ignite       indy-ignite       2025
-#> 6        Omaha Supernovas  Omaha Supernovas  omaha-supernovas       2024
-#> 7      Orlando  Valkyries Orlando Valkyries orlando-valkyries       2024
-#> 8    San Diego       Mojo    San Diego Mojo    san-diego-mojo       2024
-#> 9        Vegas     Thrill      Vegas Thrill      vegas-thrill       2024
+#>            city     mascot                name                slug first_year
+#> 1       Atlanta       Vibe        Atlanta Vibe        atlanta-vibe       2024
+#> 2      Columbus       Fury       Columbus Fury       columbus-fury       2024
+#> 3            DC     Flight           DC Flight           dc-flight       2027
+#> 4        Dallas      Pulse        Dallas Pulse        dallas-pulse       2026
+#> 5  Grand Rapids       Rise   Grand Rapids Rise   grand-rapids-rise       2024
+#> 6          Indy     Ignite         Indy Ignite         indy-ignite       2025
+#> 7   Los Angeles    Thunder Los Angeles Thunder los-angeles-thunder       2027
+#> 8     Minnesota      Forge     Minnesota Forge     minnesota-forge       2027
+#> 9        NorCal     Rumble       NorCal Rumble       norcal-rumble       2027
+#> 10        Omaha Supernovas    Omaha Supernovas    omaha-supernovas       2024
+#> 11      Orlando  Valkyries   Orlando Valkyries   orlando-valkyries       2024
+#> 12    San Diego       Mojo      San Diego Mojo      san-diego-mojo       2024
+#> 13        Vegas     Thrill        Vegas Thrill        vegas-thrill       2024
 ```
 
 ### Scraping Statistics
@@ -88,19 +96,19 @@ a particular league:
 ``` r
 # Get team match statistics for Omaha Supernovas in 2024
 get_stats(league = "MLV", team = "Omaha", year = 2025, level = "team")
-#> # A tibble: 28 × 15
-#>     year team  date      opponent result kills assists service_aces blocks   out
-#>    <int> <chr> <chr>     <chr>    <chr>  <int>   <int>        <int>  <int> <int>
-#>  1  2025 Omaha 01/10/20… vsAtlan… W         60      56            3     13    48
-#>  2  2025 Omaha 01/12/20… atGrand… W         55      47            2      4    38
-#>  3  2025 Omaha 01/17/20… atVegas… L         51      48            3     14    42
-#>  4  2025 Omaha 01/19/20… vsSan D… L         62      54            1      5    46
-#>  5  2025 Omaha 01/24/20… atColum… W         38      34            5      9    24
-#>  6  2025 Omaha 01/31/20… vsColum… W         32      31            1     13    26
-#>  7  2025 Omaha 02/02/20… atOrlan… L         31      31            2      5    23
-#>  8  2025 Omaha 02/06/20… atIndy … W         44      43            4     11    35
-#>  9  2025 Omaha 02/08/20… atAtlan… W         54      49            0      9    38
-#> 10  2025 Omaha 02/16/20… vsSan D… W         42      39            2     10    28
+#> # A tibble: 28 × 14
+#>     year team  date       opponent      result kills assists service_aces blocks
+#>    <int> <chr> <chr>      <chr>         <chr>  <int>   <int>        <int>  <int>
+#>  1  2025 Omaha 01/10/2025 vsAtlanta Vi… W         60      56            3     13
+#>  2  2025 Omaha 01/12/2025 atGrand Rapi… W         55      47            2      4
+#>  3  2025 Omaha 01/17/2025 atVegas Thri… L         51      48            3     14
+#>  4  2025 Omaha 01/19/2025 vsSan Diego … L         62      54            1      5
+#>  5  2025 Omaha 01/24/2025 atColumbus F… W         38      34            5      9
+#>  6  2025 Omaha 01/31/2025 vsColumbus F… W         32      31            1     13
+#>  7  2025 Omaha 02/02/2025 atOrlando Va… L         31      31            2      5
+#>  8  2025 Omaha 02/06/2025 atIndy Ignite W         44      43            4     11
+#>  9  2025 Omaha 02/08/2025 atAtlanta Vi… W         54      49            0      9
+#> 10  2025 Omaha 02/16/2025 vsSan Diego … W         42      39            2     10
 #> # ℹ 18 more rows
 #> # ℹ 5 more variables: attack_attempts <int>, hitting_efficiency <dbl>,
 #> #   digs <int>, digs_per_set <dbl>, sets_played <int>
@@ -155,7 +163,7 @@ mlv_stats(team = "Omaha", year = 2025, level = "team")
 
 The package includes five main datasets created with the `group_stats()`
 function using data: player season data from AU (2021-2025) and player
-season and team match data for AU, LOVB, and MLV (2024-2025).
+season and team match data for AU, LOVB, and MLV (2024-2026).
 
 ``` r
 # Load AU individual player data
@@ -279,15 +287,15 @@ head(mlv_player_data)
 
 # Load MLV team match data
 head(mlv_team_data)
-#> # A tibble: 6 × 15
-#>    year team    date     opponent result kills assists service_aces blocks   out
-#>   <int> <chr>   <chr>    <chr>    <chr>  <int>   <int>        <int>  <int> <int>
-#> 1  2024 Atlanta 01/24/2… atOmaha… W         62      58            2     16    49
-#> 2  2024 Atlanta 01/26/2… atOrlan… W         52      46            5     13    39
-#> 3  2024 Atlanta 02/01/2… vsSan D… W         43      40            6      9    28
-#> 4  2024 Atlanta 02/09/2… vsGrand… L         52      52            2      9    43
-#> 5  2024 Atlanta 02/12/2… vsOrlan… W         60      54            6     16    49
-#> 6  2024 Atlanta 02/18/2… atGrand… L         66      62            3     11    48
+#> # A tibble: 6 × 14
+#>    year team    date       opponent     result kills assists service_aces blocks
+#>   <int> <chr>   <chr>      <chr>        <chr>  <int>   <int>        <int>  <int>
+#> 1  2024 Atlanta 01/24/2024 atOmaha Sup… W         62      58            2     16
+#> 2  2024 Atlanta 01/26/2024 atOrlando V… W         52      46            5     13
+#> 3  2024 Atlanta 02/01/2024 vsSan Diego… W         43      40            6      9
+#> 4  2024 Atlanta 02/09/2024 vsGrand Rap… L         52      52            2      9
+#> 5  2024 Atlanta 02/12/2024 vsOrlando V… W         60      54            6     16
+#> 6  2024 Atlanta 02/18/2024 atGrand Rap… L         66      62            3     11
 #> # ℹ 5 more variables: attack_attempts <int>, hitting_efficiency <dbl>,
 #> #   digs <int>, digs_per_set <dbl>, sets_played <int>
 ```
@@ -304,7 +312,7 @@ These datasets are also directly available for download as CSV files:
 
 Full definitions available at [LOVB League
 Statistics](https://www.lovb.com/2025/league-statistics) and [MLV
-Statistics Guide](https://provolleyball.com/statistics-guide).
+Statistics Guide](https://mlvb.com/statistics-guide).
 
 ### Athletes Unlimited (AU) data
 
@@ -342,7 +350,7 @@ Statistics Guide](https://provolleyball.com/statistics-guide).
 
 - `year`: Season year
 - `team`: Team name
-- `opponent`: Opposing team name  
+- `opponent`: Opposing team name\
 - `date`: Match date
 - `points`: Points scored
 - `hitting_efficiency`: Attack efficiency percentage
@@ -408,7 +416,6 @@ Statistics Guide](https://provolleyball.com/statistics-guide).
 - `assists`: Assists
 - `service_aces`: Service aces
 - `blocks`: Blocks
-- `out`: \[Definition pending\]
 - `attack_attempts`: Total attack attempts
 - `hitting_efficiency`: Attack efficiency percentage
 - `digs`: Successful defensive plays
@@ -428,7 +435,7 @@ Statistics Guide](https://provolleyball.com/statistics-guide).
 - `kills`: Successful attacks
 - `kills_per_set`: Kills per set
 - `attack_errors`: Attack errors
-- `attack_attempts`: Total attack attempts  
+- `attack_attempts`: Total attack attempts\
 - `hitting_efficiency`: Attack efficiency percentage
 - `assists`: Assists
 - `assists_per_set`: Assists per set
@@ -453,7 +460,7 @@ To cite
 use:
 
 Stevens JR (2026). *Extract Data from US Women’s Professional Volleyball
-Websites*. R package version 0.1.0,
+Websites*. R package version 0.2.0,
 <https://github.com/JeffreyRStevens/provolleyballr>.
 
 ## License

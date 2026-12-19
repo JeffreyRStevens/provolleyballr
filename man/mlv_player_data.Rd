@@ -5,7 +5,7 @@
 \alias{mlv_player_data}
 \title{Major League Volleyball Individual Player Statistics}
 \format{
-A data frame with 264 rows and 23 variables:
+A data frame with 400 rows and 23 variables:
 \describe{
 \item{year}{Season year}
 \item{team}{Player's team name}
@@ -33,21 +33,21 @@ A data frame with 264 rows and 23 variables:
 }
 }
 \source{
-\url{https://provolleyball.com}
+\url{https://mlvb.com}
 }
 \usage{
 mlv_player_data
 }
 \description{
 A dataset containing individual player season statistics for Major League Volleyball (MLV) players
-across the league for the 2024-2025 seasons.
+across the league for the 2024-2026 seasons.
 }
 \examples{
 head(mlv_player_data)
 
 }
 \seealso{
-Other datasets: 
+Other datasets:
 \code{\link{au_player_data}},
 \code{\link{lovb_player_data}},
 \code{\link{lovb_team_data}},

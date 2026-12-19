@@ -14,12 +14,12 @@ test_that("au_stats() works", {
     c("year", "rank", "player", "points") %in% names(result)
   ))
 
-  result <- au_stats(year = 2021, stored = FALSE)
-  expect_s3_class(result, "data.frame")
-  expect_true(ncol(result) == 25)
-  expect_true(all(
-    c("year", "rank", "player", "points") %in% names(result)
-  ))
+  # result <- au_stats(year = 2021, stored = FALSE)
+  # expect_s3_class(result, "data.frame")
+  # expect_true(ncol(result) == 25)
+  # expect_true(all(
+  #   c("year", "rank", "player", "points") %in% names(result)
+  # ))
 
   expect_warning(
     lovb_stats(team = "Nebraska", year = 2025, level = "player"),

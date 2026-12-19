@@ -34,8 +34,9 @@ lovb_stats <- function(team = NULL, year = NULL, level = NULL) {
 
   # Get team name and fix likely city name issues
   team_lower <- tolower(team)
-  if (team_lower == "omaha") {
+  if (team_lower == "omaha" & year >= 2026) {
     team_lower <- "nebraska"
+    team <- "Nebraska"
   }
 
   # For previous years, get data from pre-existing datasets
@@ -63,9 +64,8 @@ lovb_stats <- function(team = NULL, year = NULL, level = NULL) {
     slug <- teams$slug[which(team_lower == tolower(teams$name))]
 
     url <- paste0(
-      "https://www.lovb.com/teams/lovb-",
-      slug,
-      "-volleyball"
+      "https://www.lovb.com/teams/",
+      slug
     )
 
     # First check internet connection
@@ -95,11 +95,11 @@ lovb_stats <- function(team = NULL, year = NULL, level = NULL) {
 
     # Extract team or player stats
     if (level == "team") {
-      table <- extract_lovb_team_stats(page_html) |>
+      table <- extract_lovb_team_stats(page_html, year = year) |>
         dplyr::filter(.data$opponent != "Totals") |>
         dplyr::mutate(year = year, team = team, .before = 1)
     } else {
-      table <- extract_lovb_player_stats(page_html) |>
+      table <- extract_lovb_player_stats(page_html, year = year) |>
         dplyr::filter(.data$player != "Totals") |>
         dplyr::mutate(year = year, team = team, .before = 1)
     }
@@ -108,122 +108,54 @@ lovb_stats <- function(team = NULL, year = NULL, level = NULL) {
 }
 
 
-extract_lovb_player_stats <- function(page_html) {
+extract_lovb_player_stats <- function(page_html, year = year) {
   # Extract data table
-  numbers_col <- page_html |>
-    rvest::html_elements(
-      xpath = "/html/body/main/div[5]/div/div[2]/div[2]/div[1]"
-    )
-
-  numbers <- numbers_col |>
-    rvest::html_elements(".text-sm") |>
-    rvest::html_text2()
 
   data_table <- page_html |>
     rvest::html_elements(
-      xpath = "/html/body/main/div[5]/div/div[2]/div[2]/div[2]/div"
+      xpath = "/html/body/article/div[7]/section/div/div/div[2]/div[2]/div"
     ) |>
-    rvest::html_elements(".overflow-hidden")
+    rvest::html_element("table") |>
+    rvest::html_table() |>
+    as.data.frame()
 
-  table_vec <- data_table |>
-    rvest::html_elements(".h-10") |>
-    rvest::html_text2()
+  if (nrow(data_table) == 0) {
+    cli::cli_abort("LOVB statsitics for {year} are not available at this time.")
+  }
 
-  name_points <- extract_columns(
-    start = 1,
-    stop = "Appearances",
-    ncols = 2,
-    rowwise = FALSE,
-    table_vec = table_vec
-  )
-  names(name_points) <- c("player", "points")
-
-  appearances <- extract_columns(
-    start = "Appearances",
-    stop = "Attack",
-    ncols = 3,
-    table_vec = table_vec
-  )
-  names(appearances) <- c("matches_started", "sets_started", "sets_played")
-
-  attack <- extract_columns(
-    start = "Attack",
-    stop = "Reception",
-    ncols = 6,
-    table_vec = table_vec
-  )
-  names(attack) <- c(
+  names(data_table) <- c(
+    "number",
+    "player",
+    "points",
+    "matches_started",
+    "sets_started",
+    "sets_played",
     "hitting_efficiency",
     "kill_percentage",
     "kills",
     "attack_errors",
     "attacks_blocked",
-    "attack_attempts"
-  )
-
-  reception <- extract_columns(
-    start = "Reception",
-    stop = "Serving",
-    ncols = 3,
-    table_vec = table_vec
-  )
-  names(reception) <- c(
+    "attack_attempts",
     "in_system_percentage",
     "reception_errors",
-    "reception_attempts"
-  )
-
-  serving <- extract_columns(
-    start = "Serving",
-    stop = "Block",
-    ncols = 4,
-    table_vec = table_vec
-  )
-  names(serving) <- c(
+    "reception_attempts",
     "service_aces",
     "service_errors",
     "opponent_in_system_percentage",
-    "service_attempts"
+    "service_attempts",
+    "blocks",
+    "block_touch_percentage",
+    "digs",
+    "dig_percentage",
+    "assists",
+    "setting_efficiency"
   )
-
-  block <- extract_columns(
-    start = "Block",
-    stop = "Defense",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(block) <- c("blocks", "block_touch_percentage")
-
-  defense <- extract_columns(
-    start = "Defense",
-    stop = "Setting",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(defense) <- c("digs", "dig_percentage")
-
-  setting <- extract_columns(
-    start = "Setting",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(setting) <- c("assists", "setting_efficiency")
-
-  # Combine into data frame
-  player_table <- dplyr::bind_cols(
-    number = numbers,
-    name_points,
-    appearances,
-    attack,
-    reception,
-    serving,
-    block,
-    defense,
-    setting
-  ) |>
+  player_table <- data_table |>
+    dplyr::filter(!is.na(.data$number)) |>
     dplyr::mutate(
       dplyr::across(dplyr::everything(), ~ sub("\\%", "", x = .x)),
-      dplyr::across(!"player", as.numeric)
+      dplyr::across(!"player", as.numeric),
+      number = as.integer(.data$number)
     )
 
   selenider::close_session()
@@ -231,130 +163,54 @@ extract_lovb_player_stats <- function(page_html) {
   return(player_table)
 }
 
-extract_lovb_team_stats <- function(page_html) {
+extract_lovb_team_stats <- function(page_html, year = year) {
   # Extract data table
   data_table <- page_html |>
     rvest::html_elements(
-      xpath = "/html/body/main/div[5]/div/div[3]/div[2]/div[2]/div"
+      xpath = "/html/body/article/div[7]/section/div/div/div[3]/div[2]/div"
     ) |>
-    rvest::html_elements(".overflow-hidden")
+    rvest::html_element("table") |>
+    rvest::html_table() |>
+    as.data.frame()
 
-  table_vec <- data_table |>
-    rvest::html_elements(".h-10") |>
-    rvest::html_text2()
+  if (nrow(data_table) == 0) {
+    cli::cli_abort("LOVB statsitics for {year} are not available at this time.")
+  }
 
-  opponent_points <- extract_columns(
-    start = 1,
-    stop = "Attack",
-    ncols = 3,
-    rowwise = FALSE,
-    table_vec = table_vec
-  )
-  names(opponent_points) <- c("opponent", "date", "points")
-
-  attack <- extract_columns(
-    start = "Attack",
-    stop = "Reception",
-    ncols = 6,
-    table_vec = table_vec
-  )
-  names(attack) <- c(
+  names(data_table) <- c(
+    "blank",
+    "opponent",
+    "date",
+    "points",
     "hitting_efficiency",
     "kill_percentage",
     "kills",
     "attack_errors",
     "attacks_blocked",
-    "attack_attempts"
-  )
-
-  reception <- extract_columns(
-    start = "Reception",
-    stop = "Serving",
-    ncols = 3,
-    table_vec = table_vec
-  )
-  names(reception) <- c(
+    "attack_attempts",
     "in_system_percentage",
     "reception_errors",
-    "reception_attempts"
-  )
-
-  serving <- extract_columns(
-    start = "Serving",
-    stop = "Block",
-    ncols = 4,
-    table_vec = table_vec
-  )
-  names(serving) <- c(
+    "reception_attempts",
     "service_aces",
     "service_errors",
     "opponent_in_system_percentage",
-    "service_attempts"
+    "service_attempts",
+    "blocks",
+    "block_touch_percentage",
+    "digs",
+    "dig_percentage",
+    "assists",
+    "setting_efficiency"
   )
-
-  block <- extract_columns(
-    start = "Block",
-    stop = "Defense",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(block) <- c("blocks", "block_touch_percentage")
-
-  defense <- extract_columns(
-    start = "Defense",
-    stop = "Setting",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(defense) <- c("digs", "dig_percentage")
-
-  setting <- extract_columns(
-    start = "Setting",
-    ncols = 2,
-    table_vec = table_vec
-  )
-  names(setting) <- c("assists", "setting_efficiency")
-
-  # Combine into data frame
-  team_table <- dplyr::bind_cols(
-    opponent_points,
-    attack,
-    reception,
-    serving,
-    block,
-    defense,
-    setting
-  ) |>
+  team_table <- data_table |>
+    dplyr::select(!.data$blank) |>
+    dplyr::filter(.data$points != "" & .data$points != "Points") |>
     dplyr::mutate(
       dplyr::across(dplyr::everything(), ~ sub("\\%", "", x = .x)),
-      dplyr::across(!c("opponent", "date"), as.numeric)
+      dplyr::across(-c("opponent", "date"), as.numeric)
     )
 
   selenider::close_session()
 
   return(team_table)
-}
-
-# Function to extract column subsets
-extract_columns <- function(
-  start = 1,
-  stop = NULL,
-  ncols,
-  rowwise = TRUE,
-  table_vec
-) {
-  if (start == 1) {
-    first <- 1
-  } else {
-    first <- which(table_vec == start) + 1
-  }
-  if (is.null(stop)) {
-    last <- length(table_vec)
-  } else {
-    last <- which(table_vec == stop) - 1
-  }
-  table_vec[first:last] |>
-    matrix(ncol = ncols, byrow = rowwise) |>
-    data.frame() |>
-    janitor::row_to_names(1)
 }

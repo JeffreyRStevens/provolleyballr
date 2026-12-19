@@ -3,7 +3,7 @@
 #' @keywords internal
 #'
 current_year <- function() {
-  2026
+  2027
 }
 
 #' Checks if a logical input is valid

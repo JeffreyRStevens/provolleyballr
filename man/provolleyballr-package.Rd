@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Tools for scraping match statistics and player data from the Athletes Unlimited (UA) website \url{https://auprosports.com/volleyball/}, the League One Volleyball website \url{https://lovb.com}, and the Major League (MLV) website \url{https://provolleyball.com}.
+Tools for scraping match statistics and player data from the Athletes Unlimited (UA) volleyball website \url{https://auprosports.com/volleyball/}, the League One Volleyball website \url{https://lovb.com}, and the Major League Volleyball (MLV) website \url{https://mlvb.com}.
 }
 \seealso{
 Useful links:
@@ -20,6 +20,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Jeffrey R. Stevens \email{jeffrey.r.stevens@protonmail.com} (\href{https://orcid.org/0000-0003-2375-1360}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Jeffrey R. Stevens \email{jeffrey.r.stevens@protonmail.com} (\href{https://orcid.org/0000-0003-2375-1360}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

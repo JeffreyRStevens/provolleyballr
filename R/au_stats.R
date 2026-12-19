@@ -2,7 +2,7 @@
 #'
 #' This function scrapes player season statistics for Athletes Unlimited Volleyball (AU)
 #' players from the official AU website
-#' <https://auprosports.com/volleyball/>.
+#' <https://auprosports.com/volleyball>. Note AU did not have a 2026 season, and the website no longer includes statistics, so only stored data are available. Using `stored = FALSE` will return an error.
 #'
 #' @inheritParams get_stats
 #'
@@ -61,8 +61,15 @@ au_stats <- function(year = NULL, stored = TRUE) {
     Sys.sleep(2)
 
     # Select year
-    s(".css-fyz21e-singleValue") |>
-      selenider::elem_click()
+    tryCatch(
+      s(".css-fyz21e-singleValue") |>
+        selenider::elem_click(),
+      error = function(cnd) {
+        cli::cli_abort(
+          "AU volleyball statistics are not available at this time."
+        )
+      }
+    )
     if (year == 2024) {
       s("input") |>
         selenider::elem_send_keys(selenider::keys$up, selenider::keys$enter)
@@ -97,7 +104,7 @@ au_stats <- function(year = NULL, stored = TRUE) {
     # Get page source
     table <- selenider::get_page_source() |>
       rvest::html_element(
-        css = '#block-stats-root > div.table-wrap > div > div.relative.css-rfns5p-Table > div.table-overflow.css-1r97v5e-Table > table'
+        xpath = '/html/body/main/div[3]/div/div[2]/div/div[4]/div/div[4]/div[1]/table'
       ) |>
       rvest::html_table()
     table <- table[, 1:24]

@@ -5,7 +5,7 @@
 \alias{mlv_teams}
 \title{Major League Volleyball Teams}
 \format{
-A data frame with 8 rows and 5 variables:
+A data frame with 13 rows and 5 variables:
 \describe{
 \item{city}{Team city name}
 \item{mascot}{Team mascot name}
@@ -15,7 +15,7 @@ A data frame with 8 rows and 5 variables:
 }
 }
 \source{
-\url{https://provolleyball.com}
+\url{https://mlvb.com}
 }
 \usage{
 mlv_teams
@@ -34,7 +34,7 @@ mlv_teams
 
 }
 \seealso{
-Other datasets: 
+Other datasets:
 \code{\link{au_player_data}},
 \code{\link{lovb_player_data}},
 \code{\link{lovb_team_data}},

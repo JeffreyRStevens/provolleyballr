@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 [![Codecov test coverage](https://codecov.io/gh/JeffreyRStevens/provolleyballr/graph/badge.svg)](https://app.codecov.io/gh/JeffreyRStevens/provolleyballr)
 <!-- badges: end -->
 
-The [`{provolleyballr}`](https://jeffreyrstevens.github.io/provolleyballr/) R package provides tools for scraping match statistics and player data from [Athletes Unlimited](https://auprosports.com/volleyball/), [League One Volleyball (LOVB)](https://lovb.com) and [Major League Volleyball (MLV)](https://provolleyball.com) (formerly the Pro Volleyball Federation) websites.
+The [`{provolleyballr}`](https://jeffreyrstevens.github.io/provolleyballr/) R package provides tools for scraping match statistics and player data from [Athletes Unlimited](https://auprosports.com/volleyball/), [League One Volleyball (LOVB)](https://lovb.com) and [Major League Volleyball (MLV)](https://mlvb.com) (formerly the Pro Volleyball Federation) websites.
 
 
 ## Installation
@@ -91,7 +91,7 @@ mlv_stats(team = "Omaha", year = 2025, level = "team")
 
 ### Available Data
 
-The package includes five main datasets created with the `group_stats()` function using data: player season data from AU (2021-2025) and player season and team match data for AU, LOVB, and MLV (2024-2025).
+The package includes five main datasets created with the `group_stats()` function using data: player season data from AU (`r min(au_player_data$year)`-`r max(au_player_data$year)`) and player season and team match data for AU, LOVB, and MLV (`r min(mlv_player_data$year)`-`r max(mlv_player_data$year)`).
 
 ```{r data-overview}
 # Load AU individual player data
@@ -122,7 +122,7 @@ These datasets are also directly available for download as CSV files:
 
 ## Data Dictionary
 
-Full definitions available at [LOVB League Statistics](https://www.lovb.com/2025/league-statistics) and [MLV Statistics Guide](https://provolleyball.com/statistics-guide).
+Full definitions available at [LOVB League Statistics](https://www.lovb.com/2025/league-statistics) and [MLV Statistics Guide](https://mlvb.com/statistics-guide).
 
 ### Athletes Unlimited (AU) data
 * `year`: Season year
@@ -223,7 +223,6 @@ Full definitions available at [LOVB League Statistics](https://www.lovb.com/2025
 * `assists`: Assists
 * `service_aces`: Service aces
 * `blocks`: Blocks
-* `out`: [Definition pending]
 * `attack_attempts`: Total attack attempts
 * `hitting_efficiency`: Attack efficiency percentage
 * `digs`: Successful defensive plays

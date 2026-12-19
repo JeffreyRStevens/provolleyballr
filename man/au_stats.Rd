@@ -22,7 +22,7 @@ year, rank, player, points, sets_played, kills, kills_per_set, attack_errors, at
 \description{
 This function scrapes player season statistics for Athletes Unlimited Volleyball (AU)
 players from the official AU website
-\url{https://auprosports.com/volleyball/}.
+\url{https://auprosports.com/volleyball}. Note AU did not have a 2026 season, and the website no longer includes statistics, so only stored data are available. Using \code{stored = FALSE} will return an error.
 }
 \note{
 This function requires:
@@ -44,10 +44,10 @@ au_stats(year = 2025)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other statistics functions: 
-\code{\link{get_stats}()},
-\code{\link{group_stats}()},
-\code{\link{lovb_stats}()},
-\code{\link{mlv_stats}()}
+Other statistics functions:
+\code{\link[=get_stats]{get_stats()}},
+\code{\link[=group_stats]{group_stats()}},
+\code{\link[=lovb_stats]{lovb_stats()}},
+\code{\link[=mlv_stats]{mlv_stats()}}
 }
 \concept{statistics functions}

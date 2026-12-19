@@ -5,7 +5,7 @@
 \alias{lovb_player_data}
 \title{League One Volleyball Individual Player Statistics}
 \format{
-A data frame with 94 rows and 27 variables:
+A data frame with 192 rows and 27 variables:
 \describe{
 \item{year}{Season year}
 \item{team}{Player's team name}
@@ -44,14 +44,14 @@ lovb_player_data
 }
 \description{
 A dataset containing individual player season statistics for League One Volleyball (LOVB) players
-across the league for the 2025 season.
+across the league for the 2025-2026 seasons.
 }
 \examples{
 head(lovb_player_data)
 
 }
 \seealso{
-Other datasets: 
+Other datasets:
 \code{\link{au_player_data}},
 \code{\link{lovb_team_data}},
 \code{\link{lovb_teams}},

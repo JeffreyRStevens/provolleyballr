@@ -2,14 +2,14 @@
 #'
 #' This function scrapes team match-by-match and player season statistics for
 #' Major League Volleyball (MLV) teams from the official website
-#' <https://provolleyball.com>.
+#' <https://mlvb.com>.
 #'
 #' @inheritParams get_stats
 #'
 #' @return A tibble containing team match-by-match or player season statistics.
 #'
 #' Team match data include:
-#' year, team, date, opponent, result, kills, assists, service_aces, blocks, out, attack_attempts, hitting_efficiency, digs, digs_per_set, sets_played
+#' year, team, date, opponent, result, kills, assists, service_aces, blocks, attack_attempts, hitting_efficiency, digs, digs_per_set, sets_played
 #'
 #' Player data include:
 #' year, team, number, player, sets_played, matches_played, points, points_per_set, kills, kills_per_set, attack_errors, attack_attempts, hitting_efficiency, assists, assists_per_set, service_aces, service_aces_per_set, serve_errors, service_errors_per_set, digs, digs_per_set, blocks, blocks_per_set
@@ -59,7 +59,7 @@ mlv_stats <- function(team = NULL, year = NULL, level = NULL, stored = TRUE) {
   current_year <- current_year()
   yr <- year
   tm <- team
-  if (yr < current_year & stored) {
+  if (yr <= current_year & stored) {
     if (level == "team") {
       table <- provolleyballr::mlv_team_data |>
         dplyr::filter(.data$year == yr & .data$team == tm)
@@ -183,7 +183,7 @@ mlv_stats <- function(team = NULL, year = NULL, level = NULL, stored = TRUE) {
           "assists",
           "service_aces",
           "blocks",
-          "out",
+          # "out",
           "attack_attempts",
           "hitting_efficiency",
           "digs",

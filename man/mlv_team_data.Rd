@@ -5,7 +5,7 @@
 \alias{mlv_team_data}
 \title{Major League Volleyball Team Match Statistics}
 \format{
-A data frame with 392 rows and 15 variables:
+A data frame with 616 rows and 14 variables:
 \describe{
 \item{year}{Season year}
 \item{team}{Team name}
@@ -16,7 +16,6 @@ A data frame with 392 rows and 15 variables:
 \item{assists}{Assists - sets that lead directly to a kill}
 \item{service_aces}{Service Aces - serves that result directly in a point}
 \item{blocks}{Blocks - successful defensive plays at the net}
-\item{out}{Definition pending}
 \item{attack_attempts}{Total attack attempts}
 \item{hitting_efficiency}{Attack efficiency percentage}
 \item{digs}{Digs - successful defensive plays}
@@ -25,21 +24,21 @@ A data frame with 392 rows and 15 variables:
 }
 }
 \source{
-\url{https://provolleyball.com}
+\url{https://mlvb.com}
 }
 \usage{
 mlv_team_data
 }
 \description{
 A dataset containing team match-by-match statistics for Major League Volleyball (MLV) teams
-for the 2024-2025 seasons.
+for the 2024-2026 seasons.
 }
 \examples{
 head(mlv_team_data)
 
 }
 \seealso{
-Other datasets: 
+Other datasets:
 \code{\link{au_player_data}},
 \code{\link{lovb_player_data}},
 \code{\link{lovb_team_data}},

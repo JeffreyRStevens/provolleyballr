@@ -25,7 +25,7 @@ statistics. Must be 2024 or later for LOVB or MLV and 2021 or later for AU.}
 A tibble containing team match-by-match or player season statistics.
 
 Team match data include:
-year, team, date, opponent, result, kills, assists, service_aces, blocks, out, attack_attempts, hitting_efficiency, digs, digs_per_set, sets_played
+year, team, date, opponent, result, kills, assists, service_aces, blocks, attack_attempts, hitting_efficiency, digs, digs_per_set, sets_played
 
 Player data include:
 year, team, number, player, sets_played, matches_played, points, points_per_set, kills, kills_per_set, attack_errors, attack_attempts, hitting_efficiency, assists, assists_per_set, service_aces, service_aces_per_set, serve_errors, service_errors_per_set, digs, digs_per_set, blocks, blocks_per_set
@@ -33,7 +33,7 @@ year, team, number, player, sets_played, matches_played, points, points_per_set,
 \description{
 This function scrapes team match-by-match and player season statistics for
 Major League Volleyball (MLV) teams from the official website
-\url{https://provolleyball.com}.
+\url{https://mlvb.com}.
 }
 \note{
 This function requires:
@@ -56,10 +56,10 @@ mlv_stats(team = "Omaha", year = 2024, level = "player")
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other statistics functions: 
-\code{\link{au_stats}()},
-\code{\link{get_stats}()},
-\code{\link{group_stats}()},
-\code{\link{lovb_stats}()}
+Other statistics functions:
+\code{\link[=au_stats]{au_stats()}},
+\code{\link[=get_stats]{get_stats()}},
+\code{\link[=group_stats]{group_stats()}},
+\code{\link[=lovb_stats]{lovb_stats()}}
 }
 \concept{statistics functions}

@@ -2,18 +2,24 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "identifier": "provolleyballr",
-  "description": "Tools for scraping match statistics and player data from the Athletes Unlimited (UA) website <https://auprosports.com/volleyball>, the League One Volleyball website <https://lovb.com>, and the Major League (MLV) website <https://provolleyball.com>.",
+  "description": "Tools for scraping match statistics and player data from the Athletes Unlimited (UA) volleyball website <https://auprosports.com/volleyball/>, the League One Volleyball website <https://lovb.com>, and the Major League Volleyball (MLV) website <https://mlvb.com>.",
   "name": "provolleyballr: Extract Data from US Women's Professional Volleyball Websites",
   "codeRepository": "https://github.com/JeffreyRStevens/provolleyballr",
   "issueTracker": "https://github.com/JeffreyRStevens/provolleyballr/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.5.2 (2025-10-31)",
+  "runtimePlatform": "R version 4.6.2 (2026-10-29)",
+  "provider": {
+    "@id": "https://cran.r-project.org",
+    "@type": "Organization",
+    "name": "Comprehensive R Archive Network (CRAN)",
+    "url": "https://cran.r-project.org"
+  },
   "author": [
     {
       "@type": "Person",
@@ -161,18 +167,6 @@
     },
     "5": {
       "@type": "SoftwareApplication",
-      "identifier": "janitor",
-      "name": "janitor",
-      "provider": {
-        "@id": "https://cran.r-project.org",
-        "@type": "Organization",
-        "name": "Comprehensive R Archive Network (CRAN)",
-        "url": "https://cran.r-project.org"
-      },
-      "sameAs": "https://CRAN.R-project.org/package=janitor"
-    },
-    "6": {
-      "@type": "SoftwareApplication",
       "identifier": "lifecycle",
       "name": "lifecycle",
       "provider": {
@@ -183,7 +177,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=lifecycle"
     },
-    "7": {
+    "6": {
       "@type": "SoftwareApplication",
       "identifier": "purrr",
       "name": "purrr",
@@ -195,7 +189,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=purrr"
     },
-    "8": {
+    "7": {
       "@type": "SoftwareApplication",
       "identifier": "rlang",
       "name": "rlang",
@@ -207,7 +201,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=rlang"
     },
-    "9": {
+    "8": {
       "@type": "SoftwareApplication",
       "identifier": "rvest",
       "name": "rvest",
@@ -219,7 +213,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=rvest"
     },
-    "10": {
+    "9": {
       "@type": "SoftwareApplication",
       "identifier": "stringr",
       "name": "stringr",
@@ -231,7 +225,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=stringr"
     },
-    "11": {
+    "10": {
       "@type": "SoftwareApplication",
       "identifier": "selenider",
       "name": "selenider",
@@ -245,7 +239,7 @@
     },
     "SystemRequirements": "Google Chrome browser"
   },
-  "fileSize": "476.616KB",
+  "fileSize": "490.802KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
@@ -259,7 +253,7 @@
       ],
       "name": "Extract Data from US Women's Professional Volleyball Websites",
       "url": "https://github.com/JeffreyRStevens/provolleyballr",
-      "description": "R package version 0.1.0"
+      "description": "R package version 0.2.0"
     }
   ]
 }
