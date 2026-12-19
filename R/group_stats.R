@@ -53,6 +53,10 @@ group_stats <- function(
     dplyr::filter(.data$teams != "Indy" | .data$years >= 2025) |>
     dplyr::filter(.data$teams != "Dallas" | .data$years >= 2026) |>
     dplyr::filter(.data$teams != "Vegas" | .data$years < 2026) |>
+    dplyr::filter(.data$teams != "DC" | .data$years >= 2027) |>
+    dplyr::filter(.data$teams != "Minnesota" | .data$years >= 2027) |>
+    dplyr::filter(.data$teams != "NorCal" | .data$years >= 2027) |>
+    dplyr::filter(.data$teams != "Los Angeles" | .data$years >= 2027) |>
     dplyr::filter(
       .data$teams != "Omaha" | league != "LOVB" | .data$years == 2025
     ) |>

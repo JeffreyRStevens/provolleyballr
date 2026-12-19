@@ -22,7 +22,7 @@ year, rank, player, points, sets_played, kills, kills_per_set, attack_errors, at
 \description{
 This function scrapes player season statistics for Athletes Unlimited Volleyball (AU)
 players from the official AU website
-\url{https://auprosports.com/volleyball}.
+\url{https://auprosports.com/volleyball}. Note AU did not have a 2026 season, and the website no longer includes statistics, so only stored data are available. Using \code{stored = FALSE} will return an error.
 }
 \note{
 This function requires:

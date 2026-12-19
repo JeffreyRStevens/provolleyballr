@@ -2,7 +2,7 @@
 #'
 #' This function scrapes player season statistics for Athletes Unlimited Volleyball (AU)
 #' players from the official AU website
-#' <https://auprosports.com/volleyball>.
+#' <https://auprosports.com/volleyball>. Note AU did not have a 2026 season, and the website no longer includes statistics, so only stored data are available. Using `stored = FALSE` will return an error.
 #'
 #' @inheritParams get_stats
 #'

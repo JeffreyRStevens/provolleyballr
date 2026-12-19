@@ -175,17 +175,17 @@ test_that("get_stats returns proper data structure for AU", {
     c("rank", "player", "kills_per_set", "points") %in% names(result)
   ))
   # This test would require actual web scraping
-  result <- get_stats(
-    league = "AU",
-    year = 2025,
-    stored = FALSE
-  )
-  expect_s3_class(result, "data.frame")
-  expect_true(ncol(result) == 25) # Expect multiple columns
-  expect_true(nrow(result) == 44) # Expect some data
-  expect_true(all(
-    c("rank", "player", "kills_per_set", "points") %in% names(result)
-  ))
+  # result <- get_stats(
+  #   league = "AU",
+  #   year = 2025,
+  #   stored = FALSE
+  # )
+  # expect_s3_class(result, "data.frame")
+  # expect_true(ncol(result) == 25) # Expect multiple columns
+  # expect_true(nrow(result) == 44) # Expect some data
+  # expect_true(all(
+  #   c("rank", "player", "kills_per_set", "points") %in% names(result)
+  # ))
 })
 
 # LOVB
