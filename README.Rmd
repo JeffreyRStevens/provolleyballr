@@ -30,8 +30,8 @@ The [`{provolleyballr}`](https://jeffreyrstevens.github.io/provolleyballr/) R pa
 You can install the development version of provolleyballr from [GitHub](https://github.com/) with:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("JeffreyRStevens/provolleyballr")
+# install.packages("remotes")
+remotes::install_github("JeffreyRStevens/provolleyballr")
 ```
 
 ## System Requirements
