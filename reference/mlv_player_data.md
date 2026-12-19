@@ -1,7 +1,7 @@
 # Major League Volleyball Individual Player Statistics
 
 A dataset containing individual player season statistics for Major
-League Volleyball (MLV) players across the league for the 2024-2025
+League Volleyball (MLV) players across the league for the 2024-2026
 seasons.
 
 ## Usage
@@ -12,7 +12,7 @@ mlv_player_data
 
 ## Format
 
-A data frame with 264 rows and 23 variables:
+A data frame with 400 rows and 23 variables:
 
 - year:
 
@@ -108,7 +108,7 @@ A data frame with 264 rows and 23 variables:
 
 ## Source
 
-<https://provolleyball.com>
+<https://mlvb.com>
 
 ## See also
 

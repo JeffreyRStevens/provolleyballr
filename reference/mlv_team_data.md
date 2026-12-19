@@ -1,7 +1,7 @@
 # Major League Volleyball Team Match Statistics
 
 A dataset containing team match-by-match statistics for Major League
-Volleyball (MLV) teams for the 2024-2025 seasons.
+Volleyball (MLV) teams for the 2024-2026 seasons.
 
 ## Usage
 
@@ -11,7 +11,7 @@ mlv_team_data
 
 ## Format
 
-A data frame with 392 rows and 15 variables:
+A data frame with 616 rows and 14 variables:
 
 - year:
 
@@ -49,10 +49,6 @@ A data frame with 392 rows and 15 variables:
 
   Blocks - successful defensive plays at the net
 
-- out:
-
-  Definition pending
-
 - attack_attempts:
 
   Total attack attempts
@@ -75,7 +71,7 @@ A data frame with 392 rows and 15 variables:
 
 ## Source
 
-<https://provolleyball.com>
+<https://mlvb.com>
 
 ## See also
 
@@ -91,15 +87,15 @@ Other datasets:
 
 ``` r
 head(mlv_team_data)
-#> # A tibble: 6 × 15
-#>    year team    date     opponent result kills assists service_aces blocks   out
-#>   <int> <chr>   <chr>    <chr>    <chr>  <int>   <int>        <int>  <int> <int>
-#> 1  2024 Atlanta 01/24/2… atOmaha… W         62      58            2     16    49
-#> 2  2024 Atlanta 01/26/2… atOrlan… W         52      46            5     13    39
-#> 3  2024 Atlanta 02/01/2… vsSan D… W         43      40            6      9    28
-#> 4  2024 Atlanta 02/09/2… vsGrand… L         52      52            2      9    43
-#> 5  2024 Atlanta 02/12/2… vsOrlan… W         60      54            6     16    49
-#> 6  2024 Atlanta 02/18/2… atGrand… L         66      62            3     11    48
+#> # A tibble: 6 × 14
+#>    year team    date       opponent     result kills assists service_aces blocks
+#>   <int> <chr>   <chr>      <chr>        <chr>  <int>   <int>        <int>  <int>
+#> 1  2024 Atlanta 01/24/2024 atOmaha Sup… W         62      58            2     16
+#> 2  2024 Atlanta 01/26/2024 atOrlando V… W         52      46            5     13
+#> 3  2024 Atlanta 02/01/2024 vsSan Diego… W         43      40            6      9
+#> 4  2024 Atlanta 02/09/2024 vsGrand Rap… L         52      52            2      9
+#> 5  2024 Atlanta 02/12/2024 vsOrlando V… W         60      54            6     16
+#> 6  2024 Atlanta 02/18/2024 atGrand Rap… L         66      62            3     11
 #> # ℹ 5 more variables: attack_attempts <int>, hitting_efficiency <dbl>,
 #> #   digs <int>, digs_per_set <dbl>, sets_played <int>
 ```

@@ -12,7 +12,7 @@ lovb_teams
 
 ## Format
 
-A data frame with 8 rows and 5 variables:
+A data frame with 11 rows and 3 variables:
 
 - name:
 
@@ -50,12 +50,16 @@ Other datasets:
 
 ``` r
 lovb_teams
-#>        name      slug first_year
-#> 1   Atlanta   atlanta       2025
-#> 2    Austin    austin       2025
-#> 3   Houston   houston       2025
-#> 4   Madison   madison       2025
-#> 5  Nebraska  nebraska       2025
-#> 6     Omaha     omaha       2025
-#> 7 Salt Lake salt-lake       2025
+#>         name                      slug first_year
+#> 1    Atlanta   lovb-atlanta-volleyball       2025
+#> 2     Austin    lovb-austin-volleyball       2025
+#> 3    Houston   lovb-houston-volleyball       2025
+#> 4   LA Orbit                  la-orbit       2027
+#> 5    Madison   lovb-madison-volleyball       2025
+#> 6      Miami     lovb-miami-volleyball       2027
+#> 7  Minnesota lovb-minnesota-volleyball       2027
+#> 8   Nebraska  lovb-nebraska-volleyball       2025
+#> 9      Omaha  lovb-nebraska-volleyball       2025
+#> 10 SF Signal        sanfranciscosignal       2027
+#> 11 Salt Lake lovb-salt-lake-volleyball       2025
 ```

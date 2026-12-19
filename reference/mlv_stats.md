@@ -2,7 +2,7 @@
 
 This function scrapes team match-by-match and player season statistics
 for Major League Volleyball (MLV) teams from the official website
-<https://provolleyball.com>.
+<https://mlvb.com>.
 
 ## Usage
 
@@ -39,7 +39,7 @@ mlv_stats(team = NULL, year = NULL, level = NULL, stored = TRUE)
 A tibble containing team match-by-match or player season statistics.
 
 Team match data include: year, team, date, opponent, result, kills,
-assists, service_aces, blocks, out, attack_attempts, hitting_efficiency,
+assists, service_aces, blocks, attack_attempts, hitting_efficiency,
 digs, digs_per_set, sets_played
 
 Player data include: year, team, number, player, sets_played,

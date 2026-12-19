@@ -12,7 +12,7 @@ mlv_teams
 
 ## Format
 
-A data frame with 8 rows and 5 variables:
+A data frame with 13 rows and 5 variables:
 
 - city:
 
@@ -36,7 +36,7 @@ A data frame with 8 rows and 5 variables:
 
 ## Source
 
-<https://provolleyball.com>
+<https://mlvb.com>
 
 ## Details
 
@@ -58,14 +58,18 @@ Other datasets:
 
 ``` r
 mlv_teams
-#>           city     mascot              name              slug first_year
-#> 1      Atlanta       Vibe      Atlanta Vibe      atlanta-vibe       2024
-#> 2     Columbus       Fury     Columbus Fury     columbus-fury       2024
-#> 3       Dallas      Pulse      Dallas Pulse      dallas-pulse       2026
-#> 4 Grand Rapids       Rise Grand Rapids Rise grand-rapids-rise       2024
-#> 5         Indy     Ignite       Indy Ignite       indy-ignite       2025
-#> 6        Omaha Supernovas  Omaha Supernovas  omaha-supernovas       2024
-#> 7      Orlando  Valkyries Orlando Valkyries orlando-valkyries       2024
-#> 8    San Diego       Mojo    San Diego Mojo    san-diego-mojo       2024
-#> 9        Vegas     Thrill      Vegas Thrill      vegas-thrill       2024
+#>            city     mascot                name                slug first_year
+#> 1       Atlanta       Vibe        Atlanta Vibe        atlanta-vibe       2024
+#> 2      Columbus       Fury       Columbus Fury       columbus-fury       2024
+#> 3            DC     Flight           DC Flight           dc-flight       2027
+#> 4        Dallas      Pulse        Dallas Pulse        dallas-pulse       2026
+#> 5  Grand Rapids       Rise   Grand Rapids Rise   grand-rapids-rise       2024
+#> 6          Indy     Ignite         Indy Ignite         indy-ignite       2025
+#> 7   Los Angeles    Thunder Los Angeles Thunder los-angeles-thunder       2027
+#> 8     Minnesota      Forge     Minnesota Forge     minnesota-forge       2027
+#> 9        NorCal     Rumble       NorCal Rumble       norcal-rumble       2027
+#> 10        Omaha Supernovas    Omaha Supernovas    omaha-supernovas       2024
+#> 11      Orlando  Valkyries   Orlando Valkyries   orlando-valkyries       2024
+#> 12    San Diego       Mojo      San Diego Mojo      san-diego-mojo       2024
+#> 13        Vegas     Thrill        Vegas Thrill        vegas-thrill       2024
 ```

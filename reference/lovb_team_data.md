@@ -1,7 +1,7 @@
 # League One Volleyball Team Match Statistics
 
 A dataset containing team match-by-match statistics for League One
-Volleyball (LOVB) teams for the 2025 season.
+Volleyball (LOVB) teams for the 2025-2026 seasons.
 
 ## Usage
 
@@ -11,7 +11,7 @@ lovb_team_data
 
 ## Format
 
-A data frame with 96 rows and 24 variables:
+A data frame with 216 rows and 24 variables:
 
 - year:
 

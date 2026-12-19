@@ -1,7 +1,7 @@
 # League One Volleyball Individual Player Statistics
 
 A dataset containing individual player season statistics for League One
-Volleyball (LOVB) players across the league for the 2025 season.
+Volleyball (LOVB) players across the league for the 2025-2026 seasons.
 
 ## Usage
 
@@ -11,7 +11,7 @@ lovb_player_data
 
 ## Format
 
-A data frame with 94 rows and 27 variables:
+A data frame with 192 rows and 27 variables:
 
 - year:
 
