@@ -10,15 +10,19 @@ state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/provolleyballr)](https://CRAN.R-project.org/package=provolleyballr)
+[![Codecov test
+coverage](https://codecov.io/gh/JeffreyRStevens/provolleyballr/graph/badge.svg)](https://app.codecov.io/gh/JeffreyRStevens/provolleyballr)
 <!-- badges: end -->
 
 The
-[`{provolleyballr}`](https://jeffreyrstevens.github.io/provolleyballr) R
-package provides tools for scraping match statistics and player data
-from [Athletes Unlimited](%3Chttps://auprosports.com/volleyball),
-[League One Volleyball (LOVB)](https://lovb.com) and [Major League
-Volleyball (MLV)](https://provolleyball.com) (formerly the Pro
-Volleyball Federation) websites.
+[`{provolleyballr}`](https://jeffreyrstevens.github.io/provolleyballr/)
+R package provides tools for scraping match statistics and player data
+from [Athletes Unlimited](https://auprosports.com/volleyball/), [League
+One Volleyball (LOVB)](https://lovb.com) and [Major League Volleyball
+(MLV)](https://provolleyball.com) (formerly the Pro Volleyball
+Federation) websites.
 
 ## Installation
 
@@ -298,11 +302,11 @@ head(mlv_team_data)
 
 These datasets are also directly available for download as CSV files:
 
-- [au_player_data]()
-- [lovb_player_data]()
-- [lovb_team_data]()
-- [mlv_player_data]()
-- [mlv_team_data]()
+- [au_player_data](https://raw.githubusercontent.com/JeffreyRStevens/provolleyballr/refs/heads/main/data-csv/au_player_data.csv)
+- [lovb_player_data](https://raw.githubusercontent.com/JeffreyRStevens/provolleyballr/refs/heads/main/data-csv/lovb_player_data.csv)
+- [lovb_team_data](https://raw.githubusercontent.com/JeffreyRStevens/provolleyballr/refs/heads/main/data-csv/lovb_team_data.csv)
+- [mlv_player_data](https://raw.githubusercontent.com/JeffreyRStevens/provolleyballr/refs/heads/main/data-csv/mlv_player_data.csv)
+- [mlv_team_data](https://raw.githubusercontent.com/JeffreyRStevens/provolleyballr/refs/heads/main/data-csv/mlv_team_data.csv)
 
 ## Data Dictionary
 
@@ -480,4 +484,4 @@ The volleyball background in the logo was designed by
 [Freepik](https://www.freepik.com/free-vector/volleyball-grey-gradient_59539214.htm).
 
 This package was developed with the assistance of [Claude Sonnet
-4](https://www.anthropic.com/claude).
+4](https://claude.com/product/overview).

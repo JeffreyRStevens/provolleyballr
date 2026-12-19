@@ -8,7 +8,7 @@
 #'   \item{year}{Season year}
 #'   \item{rank}{Player rank}
 #'   \item{player}{Player name}
-#'   \item{points}{Total points achieived}
+#'   \item{points}{Total points achieved}
 #'   \item{sets_played}{Sets played}
 #'   \item{kills}{Kills - successful attacks}
 #'   \item{kills_per_set}{Kills per set}
@@ -37,7 +37,7 @@
 #' @examples
 #' head(au_player_data)
 #'
-#' @source \url{https://auprosports.com/volleyball}
+#' @source \url{https://auprosports.com/volleyball/}
 "au_player_data"
 
 #' League One Volleyball Teams
