@@ -15,8 +15,8 @@ You can install the development version of provolleyballr from
 
 ``` r
 
-# install.packages("remotes")
-remotes::install_github("JeffreyRStevens/provolleyballr")
+# install.packages("devtools")
+devtools::install_github("JeffreyRStevens/provolleyballr")
 ```
 
 ## System Requirements
