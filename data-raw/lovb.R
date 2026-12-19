@@ -8,13 +8,30 @@ lovb_teams <- data.frame(
     "Madison",
     "Nebraska",
     "Omaha",
-    "Salt Lake"
+    "Salt Lake",
+    "LA Orbit",
+    "Miami",
+    "Minnesota",
+    "SF Signal"
   )
 ) |>
   dplyr::mutate(
-    slug = tolower(gsub(" ", "-", name)),
-    first_year = 2025
-  )
+    slug = c(
+      "lovb-atlanta-volleyball",
+      "lovb-austin-volleyball",
+      "lovb-houston-volleyball",
+      "lovb-madison-volleyball",
+      "lovb-nebraska-volleyball",
+      "lovb-nebraska-volleyball",
+      "lovb-salt-lake-volleyball",
+      "la-orbit",
+      "lovb-miami-volleyball",
+      "lovb-minnesota-volleyball",
+      "sanfranciscosignal"
+    ),
+    first_year = as.integer(c(rep(2025, 7), rep(2027, 4)))
+  ) |>
+  dplyr::arrange(name)
 usethis::use_data(lovb_teams, overwrite = TRUE)
 
 # Create LOVB player data

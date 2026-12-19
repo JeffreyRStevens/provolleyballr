@@ -1,7 +1,7 @@
 test_that("datasets are correct", {
   # Check teams dataset
   expect_equal(ncol(lovb_teams), 3)
-  expect_equal(nrow(lovb_teams), 7)
+  expect_equal(nrow(lovb_teams), 11)
   expect_equal(lovb_teams$name[1], "Atlanta")
   expect_equal(ncol(mlv_teams), 5)
   expect_equal(nrow(mlv_teams), 13)

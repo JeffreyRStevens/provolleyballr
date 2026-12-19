@@ -17,7 +17,6 @@ Imports:
     cli,
     curl,
     dplyr,
-    janitor,
     lifecycle,
     purrr,
     rlang,
