@@ -460,7 +460,7 @@ To cite
 use:
 
 Stevens JR (2026). *Extract Data from US Women’s Professional Volleyball
-Websites*. R package version 0.1.0,
+Websites*. R package version 0.2.0,
 <https://github.com/JeffreyRStevens/provolleyballr>.
 
 ## License
