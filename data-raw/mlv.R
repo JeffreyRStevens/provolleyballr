@@ -1,4 +1,4 @@
-# Create PVF teams dataset for the package
+# Create MLV teams dataset for the package
 mlv_teams <- data.frame(
   name = c(
     "Atlanta Vibe",
@@ -9,7 +9,11 @@ mlv_teams <- data.frame(
     "Omaha Supernovas",
     "Orlando Valkyries",
     "San Diego Mojo",
-    "Vegas Thrill"
+    "Vegas Thrill",
+    "DC Flight",
+    "Los Angeles Thunder",
+    "Minnesota Forge",
+    "NorCal Rumble"
   )
 ) |>
   dplyr::mutate(
@@ -19,11 +23,12 @@ mlv_teams <- data.frame(
   ) |>
   dplyr::mutate(
     slug = tolower(gsub(" ", "-", name)),
-    first_year = c(rep(2024, 2), 2026, 2024, 2025, rep(2024, 4))
-  )
+    first_year = c(rep(2024, 2), 2026, 2024, 2025, rep(2024, 4), rep(2027, 4))
+  ) |>
+  dplyr::arrange(city)
 usethis::use_data(mlv_teams, overwrite = TRUE)
 
-# Create PVF player data
+# Create MLV player data
 mlv_player_data <- group_stats(
   league = "MLV",
   year = 2024:2026,
@@ -32,7 +37,7 @@ mlv_player_data <- group_stats(
 write.csv(mlv_player_data, "data-csv/mlv_player_data.csv", row.names = FALSE)
 usethis::use_data(mlv_player_data, overwrite = TRUE)
 
-# Create PVF team data
+# Create MLV team data
 mlv_team_data <- group_stats(league = "MLV", year = 2024:2026, level = "team", stored = FALSE)
 write.csv(mlv_team_data, "data-csv/mlv_team_data.csv", row.names = FALSE)
 usethis::use_data(mlv_team_data, overwrite = TRUE)
